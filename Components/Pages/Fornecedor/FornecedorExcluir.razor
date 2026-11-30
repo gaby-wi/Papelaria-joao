@@ -1,7 +1,14 @@
 ﻿@page "/fornecedor/excluir/{Id:int}"
 @rendermode InteractiveServer
+@using AppPapelaria1.DAO
+@using FornecedorModel = AppPapelaria1.Model.Fornecedor
 @inject FornecedorDAO dao
 @inject NavigationManager NavigationManager
+
+@* @page "/fornecedor/excluir/{Id:int}"
+@rendermode InteractiveServer
+@inject FornecedorDAO dao
+@inject NavigationManager NavigationManager *@
 
 <PageTitle>Excluir Fornecedor - Sistema de Controle de Fornecedores</PageTitle>
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -68,6 +75,6 @@ ser desfeita.
     private void ConfirmarExclusao()
     {
         dao.Excluir(Id);
-        NavigationManager.NavigateTo("/processos");
+        NavigationManager.NavigateTo("/fornecedor");
     }
 }

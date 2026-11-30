@@ -1,11 +1,16 @@
-
-
 @page "/fornecedor/cadastro"
 @page "/fornecedor/editar/{Id:int}"
 @rendermode InteractiveServer
-@using AppPapelaria1.Model
+@using AppPapelaria1.DAO
+@using FornecedorModel = AppPapelaria1.Model.Fornecedor
 @inject FornecedorDAO dao
 @inject NavigationManager NavigationManager
+@* @page "/fornecedor/cadastro"
+@page "/fornecedor/editar/{Id:int}"
+@rendermode InteractiveServer
+@using AppPapelaria1.Model 
+@inject FornecedorDAO dao
+@inject NavigationManager NavigationManager *@
 
 <PageTitle>Novo Fornecedor - Sistema de Controle de Fornecedores</PageTitle>
 
@@ -46,7 +51,7 @@
                 <div class="col-md-4">
                     <label for="telefone" class="form-label">Telefone</label>
 
-                    <InputDate id="telefone"
+                    <InputText id="telefone"
                                class="form-control"
                                @bind-Value="fornecedor.Telefone" />
 
@@ -56,7 +61,7 @@
                 <div class="col-md-4">
                     <label for="email" class="form-label">Email</label>
 
-                    <InputDate id="email"
+                    <InputText id="email"
                                class="form-control"
                                @bind-Value="fornecedor.Email" />
 
@@ -65,7 +70,7 @@
                 <div class="col-md-4">
                     <label for="cnpj" class="form-label">Cnpj</label>
 
-                    <InputDate id="cnpj"
+                    <InputText id="cnpj"
                                class="form-control"
                                @bind-Value="fornecedor.Cnpj" />
 
@@ -74,7 +79,7 @@
                   <div class="col-md-4">
                     <label for="endereco" class="form-label">Endereco</label>
 
-                    <InputDate id="endereco"
+                    <InputText id="endereco"
                                class="form-control"
                                @bind-Value="fornecedor.Endereco" />
 
@@ -91,7 +96,7 @@
 
 
 
-                <a href="/processos" class="btn btn-light border">
+                <a href="/fornecedor" class="btn btn-light border">
                     Cancelar
                 </a>
             </div>
@@ -124,12 +129,12 @@
             return;
         }
 
-        var processoCarregado = dao.ObterPorId(Id.Value);
-        fornecedorEncontrado = processoCarregado is not null;
+        var fornecedorCarregado = dao.ObterPorId(Id.Value);
+        fornecedorEncontrado = fornecedorCarregado is not null;
 
-        if (processoCarregado is not null)
+        if (fornecedorCarregado is not null)
         {
-            fornecedor = processoCarregado;
+            fornecedor = fornecedorCarregado;
         }
     }
 

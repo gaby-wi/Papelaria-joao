@@ -59,7 +59,7 @@ namespace AppPapelaria1.DAO;
            
             using var con = _conexao.GetConnection();
             string sql = @"INSERT INTO fornecedor
-                (nome_fantasia_for, telefone_for, endereco_for, cnpj_for, email_for)
+                (nome_fantasia_for, telefone_for, email_for, cnpj_for, endereco_for)
                 VALUES
                 (@Nome, @Telefone, @Email, @Cnpj, @Endereco)";
 
@@ -84,7 +84,7 @@ namespace AppPapelaria1.DAO;
     public Fornecedor? ObterPorId(int id)
     {
         using var con = _conexao.GetConnection();
-        const string sql = @"SELECT id_for, nome_fantasia_for, telefone_for,endereco_for,cnpj_for, email_for
+        const string sql = @"SELECT id_for, nome_fantasia_for, telefone_for,email_for ,cnpj_for, endereco_for
             FROM fornecedor
             WHERE id_for = @id";
         using var comando = con.CreateCommand();
@@ -100,9 +100,9 @@ namespace AppPapelaria1.DAO;
             Id = leitor.GetInt32("id_for"),
             Nome = leitor.GetString("nome_fantasia_for"),
             Telefone = leitor.GetString("telefone_for"),
-            Endereco = leitor.GetString("endereco_for"),
-            Cnpj = leitor.GetString("cnpj_for"),
             Email = leitor.GetString("email_for"),
+            Cnpj = leitor.GetString("cnpj_for"),
+            Endereco = leitor.GetString("endereco_for"),
 
         };
     }
@@ -112,18 +112,18 @@ namespace AppPapelaria1.DAO;
         const string sql = @"UPDATE fornecedor
             SET nome_fantasia_for = @nome,
                telefone_for = @telefone,
-               endereco_for = @endereco,
-               cnpj_for = @cnpj,
                email_for = @email,
+               cnpj_for = @cnpj,
+               endereco_for = @endereco,
             WHERE id_for = @id";
 
         using var comando = con.CreateCommand();
         comando.CommandText = sql;
         comando.Parameters.AddWithValue("@nome", fornecedor.Nome);
         comando.Parameters.AddWithValue("@telefone", fornecedor.Telefone);
-        comando.Parameters.AddWithValue("@endereco", fornecedor.Endereco);
-        comando.Parameters.AddWithValue("@cnpj", fornecedor.Cnpj);
         comando.Parameters.AddWithValue("@email", fornecedor.Email);
+        comando.Parameters.AddWithValue("@cnpj", fornecedor.Cnpj);
+        comando.Parameters.AddWithValue("@endereco", fornecedor.Endereco);
         comando.Parameters.AddWithValue("@id", fornecedor.Id);
         comando.ExecuteNonQuery();
     }
