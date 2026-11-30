@@ -1,6 +1,7 @@
 
 
 @page "/fornecedor/cadastro"
+@page "/fornecedor/editar/{Id:int}"
 @rendermode InteractiveServer
 @using AppPapelaria1.Model
 @inject FornecedorDAO dao
@@ -15,60 +16,134 @@
 </div>
 
 <div class="custom-table-card p-4">
-    <EditForm Model="fornecedor" OnValidSubmit="Salvar">
-        <DataAnnotationsValidator />
-        <ValidationSummary class="alert alert-danger" />
-
-        <div class="row mb-3">
-            <div class="col-md-6">
-                <label for="nome" class="form-label">Nome</label>
-                <InputText id="nome" class="form-control" @bind-Value="fornecedor.Nome" />
-                <ValidationMessage For="() => fornecedor.Nome" />
-            </div>
-            <div class="col-md-6">
-                <label for="cnpj" class="form-label">CNPJ</label>
-                <InputText id="cnpj" class="form-control" @bind-Value="fornecedor.Cnpj" />
-                <ValidationMessage For="() => fornecedor.Cnpj" />
-            </div>
+    @if (Id.HasValue && !fornecedorEncontrado)
+    {
+        <div class="alert alert-warning" role="alert">
+            Fornecedor não encontrado.
+            <a href="/processos" class="alert-link">Voltar para a lista</a>
         </div>
+    }
+    else
+    {
+        <EditForm Model="fornecedor" OnValidSubmit="Salvar">
+            <DataAnnotationsValidator />
 
-        <div class="row mb-3">
-            <div class="col-md-6">
-                <label for="telefone" class="form-label">Telefone</label>
-                <InputText id="telefone" class="form-control" @bind-Value="fornecedor.Telefone" />
-                <ValidationMessage For="() => fornecedor.Telefone" />
-            </div>
-            <div class="col-md-6">
-                <label for="email" class="form-label">E-mail</label>
-                <InputText id="email" class="form-control" @bind-Value="fornecedor.Email" />
-                <ValidationMessage For="() => fornecedor.Email" />
-            </div>
-        </div>
+            <ValidationSummary class="alert alert-danger" />
 
-        <div class="row mb-3">
-            <div class="col-md-12">
-                <label for="endereco" class="form-label">Endereço</label>
-                <InputText id="endereco" class="form-control" @bind-Value="fornecedor.Endereco" />
-                <ValidationMessage For="() => fornecedor.Endereco" />
-            </div>
-        </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="nome" class="form-label">Nome</label>
 
-        <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-check-lg"></i> Salvar
-            </button>
-            <a href="/fornecedores" class="btn btn-light border"> Cancelar </a>
-        </div>
-    </EditForm>
+                    <InputText id="nome"
+                               class="form-control"
+                               @bind-Value="
+                               fornecedor.Nome" />
+
+                    <ValidationMessage For="() => fornecedor.Nome" />
+                </div>
+                                
+
+                <div class="col-md-4">
+                    <label for="telefone" class="form-label">Telefone</label>
+
+                    <InputDate id="telefone"
+                               class="form-control"
+                               @bind-Value="fornecedor.Telefone" />
+
+                    <ValidationMessage For="() => fornecedor.Telefone" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="email" class="form-label">Email</label>
+
+                    <InputDate id="email"
+                               class="form-control"
+                               @bind-Value="fornecedor.Email" />
+
+                    <ValidationMessage For="() => fornecedor.Email" />
+                </div>
+                <div class="col-md-4">
+                    <label for="cnpj" class="form-label">Cnpj</label>
+
+                    <InputDate id="cnpj"
+                               class="form-control"
+                               @bind-Value="fornecedor.Cnpj" />
+
+                    <ValidationMessage For="() => fornecedor.Cnpj" />
+                </div>
+                  <div class="col-md-4">
+                    <label for="endereco" class="form-label">Endereco</label>
+
+                    <InputDate id="endereco"
+                               class="form-control"
+                               @bind-Value="fornecedor.Endereco" />
+
+                    <ValidationMessage For="() => fornecedor.Endereco" />
+                </div>
+
+                
+
+            <div class="d-flex gap-2">
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i> @(Id.HasValue ? "Atualizar" : "Salvar")
+                </button>
+
+
+
+                <a href="/processos" class="btn btn-light border">
+                    Cancelar
+                </a>
+            </div>
+            </div>
+            </EditForm>
+
+    }
+   
+            
 </div>
+
 
 @code {
     private Fornecedor fornecedor = new();
+    private bool fornecedorEncontrado = true;
+
+    [Parameter]
+    public int? Id { get; set; }
+
+    private string Titulo => Id.HasValue
+        ? "Editar Fornecedor"
+        : "Cadastro de Fornecedor";
+
+    protected override void OnParametersSet()
+    {
+        if (!Id.HasValue)
+        {
+            fornecedor = new Fornecedor();
+            fornecedorEncontrado = true;
+            return;
+        }
+
+        var processoCarregado = dao.ObterPorId(Id.Value);
+        fornecedorEncontrado = processoCarregado is not null;
+
+        if (processoCarregado is not null)
+        {
+            fornecedor = processoCarregado;
+        }
+    }
 
     private void Salvar()
     {
-        dao.Inserir(fornecedor);
-        // Retorna à listagem de fornecedores após salvar
+        if (Id.HasValue)
+        {
+            dao.Atualizar(fornecedor);
+        }
+        else
+        {
+            dao.Inserir(fornecedor);
+        }
+
         NavigationManager.NavigateTo("/fornecedor");
     }
 }

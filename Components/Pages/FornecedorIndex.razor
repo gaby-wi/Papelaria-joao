@@ -43,16 +43,25 @@
                         <td>@f.Telefone</td>
                         <td>@f.Email</td>
                         <td>@f.Endereco</td>
-                        @* <td class="text-truncate">@f.Telefone</td>
-                        <td>
-                            <i class="bi bi-clock"></i>@f.Email
-                        </td> *@
-                        <td class="text-end">
+                        
+                        @* <td class="text-end">
                             <div class="btn-group btn-group-sm">
                                 <a href="#" class="btn btn-light border text-primary" title="Editar">
                                     <i class="bi bi-pencil"></i>
                                 </a>
                                 <a href="#" class="btn btn-light border text-danger" title="Excluir">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td> *@
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <a href="@($"/fornecedor/editar/{f.Id}")" class="btn btn-light
+                                    border text-primary" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="#" class="btn btn-light border text-danger"
+                                   title="Excluir">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
