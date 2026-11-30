@@ -81,65 +81,63 @@ namespace AppPapelaria1.DAO;
         }
     }
 
-    //public Fornecedor? ObterPorId(int id)
-    //{
-    //    using var con = _conexao.GetConnection();
-    //    const string sql = @"SELECT id_for, nome_fantasia_for, telefone_for,endereco_for,cnpj_for, email_for
-    //        FROM fornecedor
-    //        WHERE id_for = @id";
-    //    using var comando = con.CreateCommand();
-    //    comando.CommandText = sql;
-    //    comando.Parameters.AddWithValue("@id", id);
-    //    using var leitor = comando.ExecuteReader();
-    //    if (!leitor.Read())
-    //    {
-    //        return null;
-    //    }
-    //    return new Fornecedor
-    //    {
-    //        Id = leitor.GetInt32("id_for"),
-    //        Nome = leitor.GetString("nome_fantasia_for"),
-    //        Telefone = leitor.GetString("telefone_for"),
-    //        Endereco = leitor.GetString("endereco_for"),
-    //        Cnpj = leitor.GetString("cnpj_for"),
-    //        Email = leitor.GetString("email_for"),
-           
-    //    };
-    //}
-    //public void Atualizar(Processo processo)
-    //{
-    //    using var con = _conexao.GetConnection();
-    //    const string sql = @"UPDATE processos
-    //        SET numero_pro = @numero,
-    //           data_pro = @data,
-    //           interessado_pro = @interessado,
-    //           assunto_pro = @assunto,
-    //           descricao_pro = @descricao,
-    //           situacao_pro = @situacao
-    //        WHERE id_pro = @id";
+    public Fornecedor? ObterPorId(int id)
+    {
+        using var con = _conexao.GetConnection();
+        const string sql = @"SELECT id_for, nome_fantasia_for, telefone_for,endereco_for,cnpj_for, email_for
+            FROM fornecedor
+            WHERE id_for = @id";
+        using var comando = con.CreateCommand();
+        comando.CommandText = sql;
+        comando.Parameters.AddWithValue("@id", id);
+        using var leitor = comando.ExecuteReader();
+        if (!leitor.Read())
+        {
+            return null;
+        }
+        return new Fornecedor
+        {
+            Id = leitor.GetInt32("id_for"),
+            Nome = leitor.GetString("nome_fantasia_for"),
+            Telefone = leitor.GetString("telefone_for"),
+            Endereco = leitor.GetString("endereco_for"),
+            Cnpj = leitor.GetString("cnpj_for"),
+            Email = leitor.GetString("email_for"),
 
-    //    using var comando = con.CreateCommand();
-    //    comando.CommandText = sql;
-    //    comando.Parameters.AddWithValue("@numero", processo.Numero);
-    //    comando.Parameters.AddWithValue("@data",
-    //    processo.Data!.Value.ToDateTime(TimeOnly.MinValue));
-    //    comando.Parameters.AddWithValue("@assunto", processo.Assunto);
-    //    comando.Parameters.AddWithValue("@descricao", processo.Descricao);
-    //    comando.Parameters.AddWithValue("@situacao", processo.Situacao);
-    //    comando.Parameters.AddWithValue("@id", processo.Id);
-    //    comando.ExecuteNonQuery();
-    //}
+        };
+    }
+    public void Atualizar(Fornecedor fornecedor)
+    {
+        using var con = _conexao.GetConnection();
+        const string sql = @"UPDATE fornecedor
+            SET nome_fantasia_for = @nome,
+               telefone_for = @telefone,
+               endereco_for = @endereco,
+               cnpj_for = @cnpj,
+               email_for = @email,
+            WHERE id_for = @id";
 
-    //public void Excluir(int id)
-    //{
-    //    using var con = _conexao.GetConnection();
-    //    const string sql = "DELETE FROM processos WHERE id_pro = @id";
-    //    using var comando = con.CreateCommand();
-    //    comando.CommandText = sql;
-    //    comando.Parameters.AddWithValue("@id", id);
-    //    comando.ExecuteNonQuery();
+        using var comando = con.CreateCommand();
+        comando.CommandText = sql;
+        comando.Parameters.AddWithValue("@nome", fornecedor.Nome);
+        comando.Parameters.AddWithValue("@telefone", fornecedor.Telefone);
+        comando.Parameters.AddWithValue("@endereco", fornecedor.Endereco);
+        comando.Parameters.AddWithValue("@cnpj", fornecedor.Cnpj);
+        comando.Parameters.AddWithValue("@email", fornecedor.Email);
+        comando.Parameters.AddWithValue("@id", fornecedor.Id);
+        comando.ExecuteNonQuery();
+    }
 
-    //}
+    public void Excluir(int id)
+    {
+        using var con = _conexao.GetConnection();
+        const string sql = "DELETE FROM fornecedor WHERE id_for = @id";
+        using var comando = con.CreateCommand();
+        comando.CommandText = sql;
+        comando.Parameters.AddWithValue("@id", id);
+        comando.ExecuteNonQuery();
+
+    }
 
 
 
