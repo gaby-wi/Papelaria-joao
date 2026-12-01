@@ -1,0 +1,89 @@
+﻿
+/* Cabeçalho */
+h2 {
+    color: #333;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+/* Card da tabela */
+.custom-table-card {
+    background: #fff;
+    border: 1px solid #e8e2f0;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+    /* Tabela */
+    .custom-table-card .table {
+        margin-bottom: 0;
+        color: #444;
+        vertical-align: middle;
+    }
+
+    .custom-table-card thead th {
+        background: #faf7ff;
+        color: #6b568a;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 15px 12px;
+        border-bottom: 2px solid #e9defa;
+        white-space: nowrap;
+    }
+
+    .custom-table-card tbody td {
+        padding: 14px 12px;
+        font-size: 0.9rem;
+        border-bottom: 1px solid #f0edf3;
+    }
+
+    .custom-table-card tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .custom-table-card tbody tr:hover {
+        background-color: #fcfaff;
+    }
+
+/* Botão de novo fornecedor */
+.btn-primary {
+    background-color: #9d63ff;
+    border-color: #9d63ff;
+    transition: 0.2s;
+}
+
+    .btn-primary:hover {
+        background-color: #8546eb;
+        border-color: #8546eb;
+    }
+
+/* Ações */
+.btn-group .btn {
+    min-width: 34px;
+    padding: 6px 9px;
+    transition: 0.2s;
+}
+
+    .btn-group .btn:hover {
+        background-color: #f3eaff;
+    }
+
+.btn-group .text-primary {
+    color: #9d63ff !important;
+}
+
+.btn-group .text-danger:hover {
+    color: #dc3545 !important;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .custom-table-card {
+        padding: 4px;
+    }
+
+        .custom-table-card tbody td {
+            padding: 12px 10px;
+        }
+}

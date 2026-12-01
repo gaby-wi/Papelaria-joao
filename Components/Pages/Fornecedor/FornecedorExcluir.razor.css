@@ -1,0 +1,67 @@
+﻿
+/* Título */
+h2 {
+    color: #333;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+/* Card */
+.custom-table-card {
+    background: #fff;
+    border: 1px solid #e8e2f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Aviso */
+.alert-danger {
+    border-radius: 7px;
+    padding: 15px 18px;
+    font-size: 0.95rem;
+}
+
+/* Informações */
+dl {
+    margin-top: 22px;
+}
+
+dt {
+    color: #6b568a;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 12px;
+}
+
+dd {
+    color: #444;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0edf3;
+    overflow-wrap: anywhere;
+}
+
+/* Botões */
+.btn-danger {
+    padding: 9px 18px;
+    border-radius: 6px;
+}
+
+.btn-light {
+    padding: 9px 18px;
+    border-radius: 6px;
+}
+
+@media (max-width: 576px) {
+    .custom-table-card {
+        padding: 16px !important;
+    }
+
+        .custom-table-card .d-flex.gap-2 {
+            flex-direction: column;
+        }
+
+            .custom-table-card .d-flex.gap-2 .btn {
+                width: 100%;
+            }
+}

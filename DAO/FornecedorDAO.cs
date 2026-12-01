@@ -114,7 +114,7 @@ namespace AppPapelaria1.DAO;
                telefone_for = @telefone,
                email_for = @email,
                cnpj_for = @cnpj,
-               endereco_for = @endereco,
+               endereco_for = @endereco
             WHERE id_for = @id";
 
         using var comando = con.CreateCommand();

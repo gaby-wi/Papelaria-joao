@@ -1,68 +1,86 @@
-﻿h1 {
-    text-align: center;
-    color: #9d63ff;
-    margin-bottom: 25px;
+﻿
+/* Título */
+h2 {
+    color: #333;
+    font-size: 1.7rem;
+    font-weight: 700;
 }
 
-label {
-    font-weight: bold;
-    color: #9d63ff;
+/* Card */
+.custom-table-card {
+    background: #fff;
+    border: 1px solid #e8e2f0;
+    border-radius: 10px;
+    padding: 28px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-input, select, textarea {
-    width: 100%;
-    padding: 10px;
+/* Campos */
+.form-label {
+    color: #6b568a;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 7px;
+}
+
+.form-control {
+    border: 1px solid #d8d0e2;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+    .form-control:focus {
+        border-color: #9d63ff;
+        box-shadow: 0 0 0 0.2rem rgba(157, 99, 255, 0.15);
+    }
+
+/* Mensagens de validação */
+.validation-message {
+    color: #dc3545;
+    font-size: 0.8rem;
     margin-top: 5px;
+}
+
+/* Resumo de validação */
+.alert-danger {
+    font-size: 0.9rem;
+    border-radius: 7px;
+}
+
+/* Botões */
+.btn-primary {
+    background-color: #9d63ff;
+    border-color: #9d63ff;
+    padding: 9px 18px;
+}
+
+    .btn-primary:hover {
+        background-color: #8546eb;
+        border-color: #8546eb;
+    }
+
+.btn-light {
+    padding: 9px 18px;
     border-radius: 6px;
-    border: 1px solid #ccc;
-    box-sizing: border-box;
 }
 
-textarea {
-    height: 100px;
-    resize: none;
+/* Espaçamento */
+.row {
+    row-gap: 8px;
 }
 
-button {
-    width: 100%;
-    padding: 12px;
-    background: #0078d4;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-    button:hover {
-        background: #005fa3;
+@media (max-width: 576px) {
+    .custom-table-card {
+        padding: 18px !important;
     }
 
-h3 {
-    color: #9d63ff;
-    text-align: center;
-    margin-top: 20px;
+        .custom-table-card .d-flex.gap-2 {
+            flex-direction: column;
+        }
+
+            .custom-table-card .d-flex.gap-2 .btn {
+                width: 100%;
+            }
 }
-
-.btn-voltar {
-    background: transparent;
-    border: none;
-    color: #5f6368;
-    font-size: 35px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s ease;
-}
-
-    .btn-voltar:hover {
-        background-color: #e8eaed;
-    }
-
-    .btn-voltar:active {
-        background-color: #dadce0;
-    }
